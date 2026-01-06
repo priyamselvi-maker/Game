@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glitch {
+  0%, 100% {
+    text-shadow: -2px 0 #ff0055, 2px 0 #00ffff;
+  }
+  14% {
+    text-shadow: -2px 0 #ff0055, 2px 0 #00ffff;
+  }
+  15% {
+    text-shadow: 2px 0 #ff0055, -2px 0 #00ffff;
+  }
+  49% {
+    text-shadow: 2px 0 #ff0055, -2px 0 #00ffff;
+  }
+  50% {
+    text-shadow: -2px 0 #ff0055, 2px 0 #00ffff;
+  }
+  100% {
+    text-shadow: -2px 0 #ff0055, 2px 0 #00ffff;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-gray-900 text-gray-100 font-sans;
+}
+
+.pulse-cyan {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.float-up {
+  animation: float 3s ease-in-out infinite;
+}
+
+.glitch-text {
+  animation: glitch 2s ease-in-out infinite;
+}
+
+.shimmer {
+  animation: shimmer 2s infinite;
+  background: linear-gradient(
+    to right,
+    rgba(0, 255, 255, 0.1),
+    rgba(255, 0, 128, 0.1),
+    rgba(0, 255, 255, 0.1)
+  );
+  background-size: 1000px 100%;
+}
+
+.cyber-border {
+  position: relative;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.cyber-border::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #00ffff, #ff0080, #00ffff);
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0.5;
+}
+
+button:hover {
+  @apply transition-all duration-200;
+}
+
+canvas {
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+.text-gradient {
+  @apply bg-gradient-to-r from-cyan-400 via-pink-500 to-purple-600 bg-clip-text text-transparent;
+}
